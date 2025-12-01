@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Digital Warranty Tracker</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="shortcut icon" href="assets/icon.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <div class="container">
+        <h2>Register</h2>
+        <form id="registerForm" autocomplete="on">
+
+          <!-- Name Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="name" placeholder="Name" />
+          </div>
+
+          <!-- Surname Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="fname" placeholder="Surname" />
+          </div>
+
+          <!-- Email Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="registerEmail" placeholder="Email Address" />
+          </div>
+
+          <!-- Password Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="registerPassword" placeholder="Password" />
+          </div>
+
+          <!-- Confirm Password Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+          </div>
+
+          <!-- Phone Number Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-phone"></i>
+            <input type="number" id="phone" placeholder="Phone Number" />
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit">Create Account</button>
+        </form>
+
+        <!-- Login Prompt -->
+        <p>Already have an account? <a href="login.html">Login</a></p>
+      </div>
+    </div>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

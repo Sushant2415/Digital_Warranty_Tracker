@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forgot Password | Warranty Tracker</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="shortcut icon" href="assets/icon.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <div class="container">
+        <h2>Reset Your Password</h2>
+        <form id="forgotForm" autocomplete="on">
+
+          <!-- Email Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+            />
+          </div>
+
+          <!-- New Password Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input
+              type="password"
+              id="newPassword"
+              name="newPassword"
+              placeholder="New password"
+            />
+          </div>
+
+          <!-- Confirm Password Input -->
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm password"
+            />
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit">Reset Password</button>
+
+          <!-- Message -->
+          <div class="message" id="message"></div>
+        </form>
+
+        <!-- Login Prompt -->
+        <p>
+          Remember your password?
+          <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/forgot.js"></script>
+  </body>
+</html>

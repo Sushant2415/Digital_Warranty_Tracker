@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Warranty Tracker</title>
+    <link rel="shortcut icon" href="assets/icon.png" type="image/x-icon" />
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Navbar-->
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="assets/logo3.png" alt="Logo" class="nav-logo" />
+      </div>
+      <div class="nav-right">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+      <div class="smart-indicators">
+        <div class="indicator-card" id="validCount">Valid: 0</div>
+        <div class="indicator-card" id="expiredCount">Expired: 0</div>
+        <div class="indicator-card" id="soonExpiringCount">
+          Expiring Soon: 0
+        </div>
+      </div>
+
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <h3>My Products</h3>
+        <button id="addProductBtn">+ Add Product</button>
+        <button id="exportBtn">⬇ Export CSV</button>
+      </div>
+
+      <!-- Add Product Form -->
+      <form id="addProductForm" style="display: none; margin-top: 20px">
+        <input type="hidden" id="productId" />
+
+        <label for="productName">Product Name:</label><br />
+        <input type="text" id="productName" required /><br /><br />
+
+        <label for="brand">Brand:</label><br />
+        <input type="text" id="brand" required /><br /><br />
+
+        <label for="purchaseDate">Purchase Date:</label><br />
+        <input type="date" id="purchaseDate" required /><br /><br />
+
+        <label for="warrantyMonths">Warranty Months:</label><br />
+        <input type="number" id="warrantyMonths" required /><br /><br />
+
+        <label for="expiryDate">Expiry Date:</label><br />
+        <input type="date" id="expiryDate" disabled /><br /><br />
+
+        <label for="productImage">Upload Image:</label><br />
+        <input type="file" id="productImage" accept="image/*" /><br /><br />
+
+        <input type="url" id="imageUrl" readonly />
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <!-- Filters -->
+      <div class="dashboard-filters">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by product or brand..."
+        />
+        <select id="filterSelect">
+          <option value="all">All</option>
+          <option value="valid">Valid</option>
+          <option value="expired">Expired</option>
+        </select>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <div class="status-badge-container">
+          <span class="badge badge-valid">Valid</span>
+          <span class="badge badge-expired">Expired</span>
+        </div>
+
+        <!-- Products will be rendered here dynamically -->
+      </div>
+
+      <!-- Chart Section -->
+      <div id="chartWrapper" class="chart-container">
+        <canvas id="warrantyChart" style="cursor: pointer"></canvas>
+      </div>
+
+      <!-- Back to Home Button -->
+      <div style="margin-top: 30px; text-align: center">
+        <button
+          onclick="window.location.href='index.html'"
+          class="back-home-btn"
+        >
+          ⬅ Back to Home
+        </button>
+      </div>
+
+      <div id="notification-container">
+        <!-- Notifications will be injected here -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <img src="assets/logo3.png" width="100px" alt="Warrantrix Logo" />
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="mailto:support@warrantrix.com">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+      <p>&copy; 2025 WARRANTRIX. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" style="display: none"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
